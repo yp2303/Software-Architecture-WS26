@@ -1,12 +1,10 @@
 # GOSPL Domain Model
 
-![GOSPL domain model](gospl-domain-model.png)
+![GOSPL domain model](domain-model.png)
 
 Editable source: [`gospl-domain-model.drawio`](gospl-domain-model.drawio).
 
 **Legend** – class status: unchanged / revised / **new**. `†` = attribute name derived from change-request wording (the workbook names the concept but gives no identifier). `/x` = derived attribute. Multiplicity `unresolved` = deliberately left open by the workbook (see [Open decisions](#open-decisions-and-assumptions-for-human-review)). New associations have **unspecified navigability** (the workbook says "do not infer").
-
-**Totals:** 50 classes (25 new, 11 revised, 13 unchanged, 1 on hold) and 126 relationships.
 
 ## Glossary
 
