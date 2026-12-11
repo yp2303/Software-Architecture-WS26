@@ -2,14 +2,14 @@
 
 ![GOSPL domain model](domain-model.png)
 
-Editable source: [`gospl-domain-model.drawio`](gospl-domain-model.drawio).
+Editable source: [`gospl-domain-model.drawio`](domain-model.drawio).
 
 ## Glossary
 
 ### Parties and authority
 
 #### Party *(abstract)* 
-(Not in workbook – drafted from diagram.) Abstract generalisation of anyone who takes part in governance: a Shareholder or a Representative. Carries a name and a verification status.
+Abstract generalisation of anyone who takes part in governance: a Shareholder or a Representative. Carries a name and a verification status.
 
 Attributes: `name`, `verificationStatus`
 
@@ -114,7 +114,7 @@ The company that issues share classes and convenes AGMs.
 Attributes: `name`, `registrationNo`, `jurisdiction`
 
 #### AnnualGeneralMeeting 
-The AGM, with a date, a record date, a status, an agenda and deadlines. Has a stable identity and company context, meeting date/time/timezone, an externally established record date (unknown while in draft) and a preparation/lifecycle status that cannot be edited arbitrarily. Existing agenda and deadlines are preserved. Voting-session lifecycle is separate from the meeting status.
+The AGM, with a date, a record date, a status, an agenda and deadlines. Has a stable identity and company context, meeting date/time/timezone, an externally established record date and a preparation/lifecycle status that cannot be edited arbitrarily. Existing agenda and deadlines are preserved. Voting-session lifecycle is separate from the meeting status.
 
 Attributes: `date`, `recordDate`, `status`, `identity†`, `time†`, `timeZone†`
 
@@ -122,7 +122,7 @@ Attributes: `date`, `recordDate`, `status`, `identity†`, `time†`, `timeZone�
 A company staff member or service provider who organises the meeting: setting up the agenda, deadlines and participant access. **CR-DM-001 is on hold – this definition and its associations are unchanged.**
 
 #### BoardOfDirectors 
-The governing body of the company. It calls the AGM and puts resolutions on the agenda. Board origin of a proposal or resolution is optional; other entitled proposers exist. May be the principal of an OrganizationalAuthorization (representation unvalidated).
+The governing body of the company. It calls the AGM and puts resolutions on the agenda. Board origin of a proposal or resolution is optional; other entitled proposers exist. May be the principal of an OrganizationalAuthorization.
 
 #### LegalCounsel 
 A lawyer, law firm or the law department of the company advising the company and checking resolutions for legal compliance. Includes authorized compliance officers for this role without assuming every lawyer has permission; accountable reviewer of proposals, voting configurations and procedural compliance.
@@ -244,7 +244,7 @@ A specific discrepancy and its disposition arising from exactly one originating 
 Attributes: `findingId`, `classification`, `description`, `evidenceReferences`, `observedAt`, `recordedAt`, `potentialImpact`, `status`, `responsibleRecipient`, `requestedAction`, `disposition`, `verificationReferences`, `closedAt`
 
 #### VoteScrutineer 
-Designated individuals who verify the validity of votes and proxies, counts them and certifies the result of a resolution. Holds an assigned mandate with scope and validity – no blanket access. (Original diagram label: VotingScrutineers – owner-approved reconciliation; both labels retained.)
+Designated individuals who verify the validity of votes and proxies, counts them and certifies the result of a resolution. Holds an assigned mandate with scope and validity – no blanket access.
 
 Attributes: `≡ original diagram label: VotingScrutineers`
 
@@ -404,14 +404,13 @@ Multiplicity convention: *From end* = number of From-instances per one To-instan
 
 ## Open decisions and assumptions for human review
 
-1. **CR-DM-001 on hold.** AGMAdministrators was not changed. Dependent items *reported, not implemented*: the "assigned company/meeting scope, not an unrestricted role" clause, and any extension of OrganizationalAuthorization for company-scoped administration (CR-DM-028). CR-DM-002 (AGM) is implemented only for AGM-specific clauses.
-2. **Unresolved multiplicities (shown as `?`/"unresolved", not guessed):** all AssignedVotingInstruction associations (to OrganizationalAuthorization, Proxy, Representative, Resolution, Shareholder, VotingAllocation); AuditEntry ↔ AssignedVotingInstruction / OrganizationalAuthorization / ProxyVersion; ProxyVersion ↔ VotingAllocation; VoteInstruction ↔ AssignedVotingInstruction / OrganizationalAuthorization / Party / VotingAllocation; VotingAllocation ↔ Holding / Proxy / Resolution / ShareClass / VotingEntitlement; Board → OrganizationalAuthorization (authorization-side count); RecordDateSnapshot → Holding (snapshot-side end: "one snapshot *or* immutable shared source record").
-3. **InstitutionalShareholder end of OrganizationalAuthorization.** CR-DM-025 states exactly 1 institutional shareholder per authorization, while CR-DM-018/CR-DM-025 also ask for an optional Board principal with an exclusive principal context ("generalize the mandatory end only as necessary"). The diagram keeps `1` as stated and marks both associations `{xor principal}`; the exact representation needs validation.
-4. **Board → Resolution (CR-DM-020):** Board end changed from 1 to 0..1; Resolution end shown as 0..* ("Board 0..* resolutions"). The original diagram had no clear Resolution-end label for this edge.
-5. **Resolution → ResolutionOutcome (CR-DM-047):** 0..1 changed to 0..* (immutable tally versions); existing association amended, not duplicated.
-6. **Attribute names marked `†`** are derived from CR wording; the workbook gives no identifier. No attribute types are specified anywhere in the workbook, so none are shown.
-7. **VoteScrutineer:** the glossary name `VoteScrutineer` replaces the diagram label `VotingScrutineers` (CR-DM-092, owner-approved); both labels are kept.
-8. **Company-scoped authority gap:** S06 asks that the existing authorization model support company-scoped review authority (LegalCounsel reviews). No company-level OrganizationalAuthorization association exists in the workbook; this is reported, not invented.
-9. **Other workbook decisions still open** (see workbook sheet 14): effective-ordering/legal rules, deadline inclusivity and session reopening (VotingSession), exception closure roles, counting formulas and certification authority, multi-source snapshot reconciliation, multiple-resolution proposals, automatic-revision rollback, retention/data rights. None were resolved here.
-10. **Classes not covered by the workbook** (Party, Shareholder, Representative, Individual/InstitutionalShareholder, Company, ShareClass, VetoRight, Veto, Ballot, AuditTrail) were left unchanged in the diagram; their glossary text is drafted from the diagram.
+1. **Unresolved multiplicities (shown as `?`/"unresolved", not guessed):** all AssignedVotingInstruction associations (to OrganizationalAuthorization, Proxy, Representative, Resolution, Shareholder, VotingAllocation); AuditEntry ↔ AssignedVotingInstruction / OrganizationalAuthorization / ProxyVersion; ProxyVersion ↔ VotingAllocation; VoteInstruction ↔ AssignedVotingInstruction / OrganizationalAuthorization / Party / VotingAllocation; VotingAllocation ↔ Holding / Proxy / Resolution / ShareClass / VotingEntitlement; Board → OrganizationalAuthorization (authorization-side count); RecordDateSnapshot → Holding (snapshot-side end: "one snapshot *or* immutable shared source record").
+2. **InstitutionalShareholder end of OrganizationalAuthorization.** CR-DM-025 states exactly 1 institutional shareholder per authorization, while CR-DM-018/CR-DM-025 also ask for an optional Board principal with an exclusive principal context ("generalize the mandatory end only as necessary"). The diagram keeps `1` as stated and marks both associations `{xor principal}`; the exact representation needs validation.
+3. **Board → Resolution (CR-DM-020):** Board end changed from 1 to 0..1; Resolution end shown as 0..* ("Board 0..* resolutions"). The original diagram had no clear Resolution-end label for this edge.
+4. **Resolution → ResolutionOutcome (CR-DM-047):** 0..1 changed to 0..* (immutable tally versions); existing association amended, not duplicated.
+5. **Attribute names marked `†`** are derived from CR wording; the workbook gives no identifier. No attribute types are specified anywhere in the workbook, so none are shown.
+6. **VoteScrutineer:** the glossary name `VoteScrutineer` replaces the diagram label `VotingScrutineers` (CR-DM-092, owner-approved); both labels are kept.
+7. **Company-scoped authority gap:** S06 asks that the existing authorization model support company-scoped review authority (LegalCounsel reviews). No company-level OrganizationalAuthorization association exists in the workbook; this is reported, not invented.
+8. **Other workbook decisions still open** (see workbook sheet 14): effective-ordering/legal rules, deadline inclusivity and session reopening (VotingSession), exception closure roles, counting formulas and certification authority, multi-source snapshot reconciliation, multiple-resolution proposals, automatic-revision rollback, retention/data rights. None were resolved here.
+9. **Classes not covered by the workbook** (Party, Shareholder, Representative, Individual/InstitutionalShareholder, Company, ShareClass, VetoRight, Veto, Ballot, AuditTrail) were left unchanged in the diagram; their glossary text is drafted from the diagram.
 11. **Layout:** positions and line routing were generated automatically; open the `.drawio` file to tidy individual lines.
