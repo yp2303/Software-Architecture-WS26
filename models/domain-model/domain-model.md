@@ -14,20 +14,20 @@ Editable source: [`gospl-domain-model.drawio`](gospl-domain-model.drawio).
 Attributes: `name`, `verificationStatus`
 
 #### Representative 
-(Not in workbook – drafted from diagram.) A party (identified by bar number) who is appointed by a Proxy to exercise voting authority on behalf of a shareholder. A Representative is distinct from a Proxy: the Proxy is the delegation, the Representative is the person acting under it.
+A party (identified by bar number) who is appointed by a Proxy to exercise voting authority on behalf of a shareholder. A Representative is distinct from a Proxy: the Proxy is the delegation, the Representative is the person acting under it.
 
 Attributes: `barNo`
 
 #### Shareholder *(abstract)* 
-(Not in workbook – drafted from diagram.) Abstract party that owns Holdings, has VotingEntitlements, grants Proxies and submits Ballots. Specialised into IndividualShareholder and InstitutionalShareholder; the distinction is preserved and institutional management permissions are never granted to individual shareholders.
+Abstract party that owns Holdings, has VotingEntitlements, grants Proxies and submits Ballots. Specialised into IndividualShareholder and InstitutionalShareholder; the distinction is preserved and institutional management permissions are never granted to individual shareholders.
 
 Attributes: `shareholderNo`
 
 #### IndividualShareholder 
-(Not in workbook – drafted from diagram.) A natural-person shareholder. Holds no institutional management permissions.
+ A natural-person shareholder. Holds no institutional management permissions.
 
 #### InstitutionalShareholder 
-(Not in workbook – drafted from diagram.) A legal-entity shareholder, identified by legalEntityId. May be the principal of OrganizationalAuthorizations (see open decision on the Board/institution exclusivity).
+A legal-entity shareholder, identified by legalEntityId. May be the principal of OrganizationalAuthorizations (see open decision on the Board/institution exclusivity).
 
 Attributes: `legalEntityId`
 
@@ -67,7 +67,7 @@ The authoritative record of who owns how many shares of which class. It is the s
 Attributes: `name`, `jurisdiction`
 
 #### ShareClass 
-(Not in workbook – drafted from diagram.) A class of shares issued by a Company, with a votes-per-share weight and a flag for whether it is a voting class. May carry VetoRights.
+A class of shares issued by a Company, with a votes-per-share weight and a flag for whether it is a voting class. May carry VetoRights.
 
 Attributes: `name`, `votesPerShare`, `isVotingClass`
 
@@ -97,19 +97,19 @@ The number of votes a shareholder may cast at a meeting, derived from holdings a
 Attributes: `shares`, `votes`
 
 #### VetoRight 
-(Not in workbook – drafted from diagram.) A right attached to a ShareClass that allows its holders to file a Veto, with a scope and validity.
+A right attached to a ShareClass that allows its holders to file a Veto, with a scope and validity.
 
 Attributes: `scope`, `validUntil`
 
 #### Veto 
-(Not in workbook – drafted from diagram.) A filed objection exercising a VetoRight that blocks a vetoable Resolution.
+A filed objection exercising a VetoRight that blocks a vetoable Resolution.
 
 Attributes: `filedAt`, `reason`, `status`
 
 ### Company and meeting
 
 #### Company 
-(Not in workbook – drafted from diagram.) The company that issues share classes and convenes AGMs.
+The company that issues share classes and convenes AGMs.
 
 Attributes: `name`, `registrationNo`, `jurisdiction`
 
@@ -209,7 +209,7 @@ Attributes: `sessionId`, `periodKind`, `scheduledStart`, `scheduledEnd`, `record
 ### Voting, counting and results
 
 #### Ballot 
-(Not in workbook – drafted from diagram.) A shareholder's submission for an AGM that contains VoteInstructions.
+A shareholder's submission for an AGM that contains VoteInstructions.
 
 Attributes: `status`, `lastRevisedAt`
 
@@ -256,7 +256,7 @@ An immutable, tamper-evident record of a governance event identifying affected a
 Attributes: `timestamp`, `action`, `hash`, `previousHash`, `eventId`, `eventType`, `occurredAt`, `effectiveAt`, `effectiveOrdering`, `initiatingActor`, `executingActorOrOperation`, `affectedShareholder`, `affectedArtifactVersion`, `authorityEvidence`, `outcome`
 
 #### AuditTrail 
-(Not in workbook – drafted from diagram.) The ordered, hash-chained collection of AuditEntries.
+The ordered, hash-chained collection of AuditEntries.
 
 Attributes: `timestamp`, `action`, `hash`, `previousHash`
 
