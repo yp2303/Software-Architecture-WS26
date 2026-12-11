@@ -8,254 +8,254 @@ Editable source: [`gospl-domain-model.drawio`](gospl-domain-model.drawio).
 
 ### Parties and authority
 
-#### Party *(abstract)* — unchanged
+#### Party *(abstract)* 
 (Not in workbook – drafted from diagram.) Abstract generalisation of anyone who takes part in governance: a Shareholder or a Representative. Carries a name and a verification status.
 
 Attributes: `name`, `verificationStatus`
 
-#### Representative — unchanged
+#### Representative 
 (Not in workbook – drafted from diagram.) A party (identified by bar number) who is appointed by a Proxy to exercise voting authority on behalf of a shareholder. A Representative is distinct from a Proxy: the Proxy is the delegation, the Representative is the person acting under it.
 
 Attributes: `barNo`
 
-#### Shareholder *(abstract)* — unchanged
+#### Shareholder *(abstract)* 
 (Not in workbook – drafted from diagram.) Abstract party that owns Holdings, has VotingEntitlements, grants Proxies and submits Ballots. Specialised into IndividualShareholder and InstitutionalShareholder; the distinction is preserved and institutional management permissions are never granted to individual shareholders.
 
 Attributes: `shareholderNo`
 
-#### IndividualShareholder — unchanged
+#### IndividualShareholder 
 (Not in workbook – drafted from diagram.) A natural-person shareholder. Holds no institutional management permissions.
 
-#### InstitutionalShareholder — unchanged
+#### InstitutionalShareholder 
 (Not in workbook – drafted from diagram.) A legal-entity shareholder, identified by legalEntityId. May be the principal of OrganizationalAuthorizations (see open decision on the Board/institution exclusivity).
 
 Attributes: `legalEntityId`
 
-#### OrganizationalAuthorization — new
+#### OrganizationalAuthorization 
 An externally established authorization permitting a verified party to perform specified governance operations on behalf of an institutional shareholder, within a defined scope and validity period. Each authorization state identifies one verified authorized Party and one principal (institutional shareholder; optionally the Board – representation unvalidated). Historical states are never overwritten; internal approval/issuance stays outside GOSPL.
 
 Attributes: `authorizationIdentity`, `permittedOperations`, `scope`, `validFrom`, `validTo`, `historicalAuthorizationState`
 
-#### Proxy — revised
+#### Proxy 
 A revocable delegation of a shareholder's voting rights to a representative for a meeting, with a scope and validity period. A Proxy keeps its delegation identity across its lifecycle; immutable historical authority states are held as ProxyVersions rather than overwriting evidence with the mutable current status.
 
 Attributes: `scope`, `validFrom`, `validTo`, `status`
 
-#### ProxyVersion — new
+#### ProxyVersion 
 An immutable historical representation of a proxy's authority state, identifying its effective period, scope, allocated voting rights and applicable status. Each ProxyVersion belongs to exactly one Proxy; at most one authority state is effective for a proxy at a given effective order. Previously accepted votes retain their historical authority evidence; new operations use current applicable authority. External representation evidence alone is not a proxy grant.
 
 Attributes: `versionIdentity`, `effectiveFrom`, `effectiveTo`, `effectiveOrdering`, `resolutionScope`, `allocatedVotingRights`, `authorityStatus`, `applicableRestrictions`
 
-#### AssignedVotingInstruction — new
+#### AssignedVotingInstruction 
 A versioned voting directive recorded on behalf of a shareholder, specifying the intended voting choice for a resolution and applicable voting allocation, assigned for execution by an authorized representative. Distinct from an actual accepted VoteInstruction. Revisions create new versions; historical versions are retained.
 
 Attributes: `instructionId`, `version`, `choice`, `effectiveFrom`, `status`
 
-#### VotingAllocation — new
+#### VotingAllocation 
 An identifiable portion of a shareholder's voting entitlement for a resolution, representing the voting rights available for a particular authorized exercise. Prevents duplicate or excessive exercise of the same underlying rights. No attributes, multiplicities or rounding rules are specified in the workbook.
 
-#### AuthorizationNotification — new
+#### AuthorizationNotification 
 An immutable event record that a representative/principal was notified about an authorization or instruction version for one AGM (exactly one recipient representative, one principal shareholder, one AGM; at least one exact authorization or instruction version reference). Holds no vote choice or unnecessary personal data.
 
 Attributes: `notificationId`, `sourceEventReference`, `eventType`, `recipientReference`, `principalReference`, `agmReference†`, `authorizationVersionReference`, `instructionVersionReference`, `recordedAt`, `effectiveAt`, `effectiveStatusAtEvent`, `availabilityStatus`, `communicationEvidenceReferences`
 
 ### Share capital and entitlement
 
-#### ShareRegistry — revised
+#### ShareRegistry 
 The authoritative record of who owns how many shares of which class. It is the source of truth for the record-date snapshot. Its source responsibility is distinct from a custody provider; not every provider is a registry.
 
 Attributes: `name`, `jurisdiction`
 
-#### ShareClass — unchanged
+#### ShareClass 
 (Not in workbook – drafted from diagram.) A class of shares issued by a Company, with a votes-per-share weight and a flag for whether it is a voting class. May carry VetoRights.
 
 Attributes: `name`, `votesPerShare`, `isVotingClass`
 
-#### Holding — revised
+#### Holding 
 The ownership record for a quantity of shares of one class held by a shareholder as of a given date. Snapshots reference immutable holding facts, never mutable current holdings.
 
 Attributes: `quantity`, `asOf`
 
-#### RecordDateSnapshot — new
+#### RecordDateSnapshot 
 Immutable accepted evidence of holdings as of the record date for exactly one AGM, from one authoritative source registry in the normal case. Distinguishes accepted evidence from the effective entitlement baseline; multi-source reconciliation is unresolved.
 
 Attributes: `snapshotId`, `version`, `recordDate`, `obtainedAt`, `acceptedAt`, `sourceReference`, `validationStatus`
 
-#### ShareholderInformationExchange — new
+#### ShareholderInformationExchange 
 An immutable accepted evidence version of shareholder information received from a source organization (reference date distinct from receipt date). Receipt is distinct from validation and from effective rights.
 
 Attributes: `exchangeId`, `sourceOrganizationReference`, `sourceRecordReference`, `scope`, `informationCategories`, `referenceDate`, `sourceVersion`, `receivedAt`, `integrityEvidenceReference`, `validationDisposition`, `limitations`, `acceptedAt`, `predecessorReference`
 
-#### ShareholderInformationReconciliation — new
+#### ShareholderInformationReconciliation 
 Immutable accepted disposition evidence for discrepancies/corrections between exchange evidence; never changes effective rights automatically. Unresolved, resolved and authorized dispositions are distinct.
 
 Attributes: `reconciliationId`, `originalEvidenceReferences`, `correctionEvidenceReferences`, `discrepancyDescription`, `affectedArtifactReferences`, `findings`, `authorityReference`, `disposition`, `recordedAt`, `verificationReferences`, `predecessorReference`
 
-#### VotingEntitlement — revised
+#### VotingEntitlement 
 The number of votes a shareholder may cast at a meeting, derived from holdings and share-class weights at the record date. Each established entitlement references exactly one accepted RecordDateSnapshot and an identifiable applicable rule basis. Missing information is never treated as zero entitlement.
 
 Attributes: `shares`, `votes`
 
-#### VetoRight — unchanged
+#### VetoRight 
 (Not in workbook – drafted from diagram.) A right attached to a ShareClass that allows its holders to file a Veto, with a scope and validity.
 
 Attributes: `scope`, `validUntil`
 
-#### Veto — unchanged
+#### Veto 
 (Not in workbook – drafted from diagram.) A filed objection exercising a VetoRight that blocks a vetoable Resolution.
 
 Attributes: `filedAt`, `reason`, `status`
 
 ### Company and meeting
 
-#### Company — unchanged
+#### Company 
 (Not in workbook – drafted from diagram.) The company that issues share classes and convenes AGMs.
 
 Attributes: `name`, `registrationNo`, `jurisdiction`
 
-#### AnnualGeneralMeeting — revised
+#### AnnualGeneralMeeting 
 The AGM, with a date, a record date, a status, an agenda and deadlines. Has a stable identity and company context, meeting date/time/timezone, an externally established record date (unknown while in draft) and a preparation/lifecycle status that cannot be edited arbitrarily. Existing agenda and deadlines are preserved. Voting-session lifecycle is separate from the meeting status.
 
 Attributes: `date`, `recordDate`, `status`, `identity†`, `time†`, `timeZone†`
 
-#### AGMAdministrators — on hold (CR-DM-001)
+#### AGMAdministrators 
 A company staff member or service provider who organises the meeting: setting up the agenda, deadlines and participant access. **CR-DM-001 is on hold – this definition and its associations are unchanged.**
 
-#### BoardOfDirectors — unchanged
+#### BoardOfDirectors 
 The governing body of the company. It calls the AGM and puts resolutions on the agenda. Board origin of a proposal or resolution is optional; other entitled proposers exist. May be the principal of an OrganizationalAuthorization (representation unvalidated).
 
-#### LegalCounsel — revised
+#### LegalCounsel 
 A lawyer, law firm or the law department of the company advising the company and checking resolutions for legal compliance. Includes authorized compliance officers for this role without assuming every lawyer has permission; accountable reviewer of proposals, voting configurations and procedural compliance.
 
-#### Deadline — unchanged
+#### Deadline 
 A cut-off time for voting, proxy changes or veto filing. Remains the authority for cut-offs; sessions and configurations reference it rather than copying it.
 
 Attributes: `type`, `cutoff`
 
-#### OperationalException — new
+#### OperationalException 
 A case recording an operational issue, inconsistency or exceptional situation during the voting process for exactly one AGM. Status: Open, Under Investigation, Escalated, Awaiting Verification, Closed; disposition is distinct from status. References exact historical versions, grants no override authority and does not block voting automatically.
 
 Attributes: `caseId`, `category`, `observedAt`, `registeredAt`, `status`, `description`, `potentialImpact`, `disposition`, `evidenceReferences`, `responsiblePartyReference`, `verificationReferences`, `closedAt`
 
-#### ComplianceIssue — new
+#### ComplianceIssue 
 A tracked compliance issue (open / in assessment / awaiting action / awaiting verification / closed). May exist without an assessment or operational exception; closed does not imply corrected or legally compliant.
 
 Attributes: `issueId`, `classification`, `description`, `observedAt`, `recordedAt`, `status`, `potentialImpact`, `evidenceReferences`, `responsibleRecipient`, `requestedAction`, `disposition`, `verificationReferences`, `closedAt`
 
-#### ProceduralComplianceAssessment — new
+#### ProceduralComplianceAssessment 
 An immutable human assessment of procedural compliance for exactly one AGM against exact historical conditions and evidence; findings are scoped observations, not legal certification.
 
 Attributes: `assessmentId`, `scope`, `reviewerReference`, `authorityReference`, `assessedAt`, `procedureReferences`, `evidenceReferences`, `findings`, `conclusion`, `limitations`, `predecessorReference`
 
 ### Proposals and review
 
-#### Proposal — new
+#### Proposal 
 A submitted prepared matter put forward for shareholder consideration, with stable identity, submission time and status, exactly one target AGM, an identified proposer and a submitting Party. Title and content are authoritative on the accepted ProposalVersion; the Proposal shows derived current values. Creating a proposal does not automatically create a resolution.
 
 Attributes: `identity†`, `submittedAt†`, `submissionStatus†`, `/title (derived)`, `/content (derived)`
 
-#### ProposalVersion — new
+#### ProposalVersion 
 An immutable accepted content snapshot of a Proposal (title, content, fixed document references, amendment reason, actor/authority evidence, optional predecessor). A proposal has 1..* accepted versions, at most one current accepted version (distinct from the published version).
 
 Attributes: `versionId`, `versionNumber`, `title`, `content`, `acceptedAt`, `amendmentReason`, `actorAuthorityEvidence†`, `documentReferences†`, `predecessor†`
 
-#### SupportingDocument — new
+#### SupportingDocument 
 Identifiable submitted supporting material with a title/reference. Belongs to exactly one Proposal; replacing a document creates a new document identity.
 
 Attributes: `title†`, `reference†`
 
-#### ProposalComplianceReview — new
+#### ProposalComplianceReview 
 An identifiable immutable assessment of exactly one ProposalVersion by an authorized reviewer. Subsequent assessments are new records; no automatic clearance.
 
 Attributes: `reviewId`, `reviewerReference`, `authorityReference`, `assessedAt`, `scope`, `requirementReferences`, `evidenceReferences`, `findings`, `conclusion`, `limitations`, `predecessorReference`
 
-#### ProposalReviewFeedback — new
+#### ProposalReviewFeedback 
 Feedback arising from exactly one ProposalComplianceReview (requested action, recipient, status, response evidence, optional resulting ProposalVersion distinct from the reviewed version).
 
 Attributes: `feedbackId`, `findingReference`, `requestedAction`, `permittedRecipientReference`, `recordedAt`, `status`, `responseEvidenceReferences`, `resultingVersionReference`
 
 ### Resolution, configuration and sessions
 
-#### Resolution — revised
+#### Resolution
 An agenda item put to a vote, with its type, required majority and whether it can be vetoed. Retains an immutable published content identity and an optional exact ProposalVersion source. Type/majority/veto attributes must agree with the bound VotingConfiguration – no competing authoritative values.
 
 Attributes: `number`, `title`, `type`, `requiredMajority`, `vetoable`
 
-#### VotingConditionSet — new
+#### VotingConditionSet
 An immutable accepted version of human-established voting conditions for exactly one AGM (working assumption), optionally scoped to one resolution; no automatic legal inference; drafts are distinct from accepted versions; unresolved conflicts block use.
 
 Attributes: `conditionSetId`, `version`, `scope†`, `resolutionScope†`, `conditionEntries†`, `establishmentAuthorityEvidence†`, `recordedBy`, `recordedAt`, `predecessorReference`
 
-#### VotingConfiguration — new
+#### VotingConfiguration 
 An identifiable immutable accepted configuration version for one resolution: allowed choices, rule references, majority/weighting/veto/eligibility conditions, opening times and acceptedAt. Draft revisions create new accepted versions; a published version is never changed in place. Operational use requires at least one accepted VotingConditionSet.
 
 Attributes: `configurationId`, `version`, `applicablePeriod†`, `allowedChoices†`, `establishedRuleReferences†`, `conditions†`, `openingTimes†`, `acceptedAt`
 
-#### VotingConfigurationReview — new
+#### VotingConfigurationReview 
 An immutable accepted assessment of exactly one VotingConfiguration version against one or more exact VotingConditionSet versions; corrections create new assessments.
 
 Attributes: `reviewId`, `reviewerAuthorityReference†`, `assessedAt`, `scope`, `findings`, `conclusion`, `evidenceReferences`, `limitations`, `predecessorReference`
 
-#### VotingPublication — new
+#### VotingPublication 
 The effective publication record binding one resolution's exact content identity (optionally a ProposalVersion), one accepted VotingConfiguration, the exact permitted SupportingDocument set, audience scope, publication time and authorization evidence references. One effective publication per resolution in the normal procedure.
 
 Attributes: `publicationId†`, `audienceScope`, `publishedAt†`, `authorizationEvidenceReferences†`
 
-#### VotingSession — new
+#### VotingSession 
 A resolution-specific permitted voting period and its lifecycle (Scheduled → Open → Closed), bound to an exact publication/configuration. The deadline is a hard acceptance gate; no ordinary reopening; no automatic tally or result publication.
 
 Attributes: `sessionId`, `periodKind`, `scheduledStart`, `scheduledEnd`, `recordedStatus`, `openedAt`, `closedAt`, `effectiveOrderingReferences†`
 
 ### Voting, counting and results
 
-#### Ballot — unchanged
+#### Ballot 
 (Not in workbook – drafted from diagram.) A shareholder's submission for an AGM that contains VoteInstructions.
 
 Attributes: `status`, `lastRevisedAt`
 
-#### VoteInstruction — revised
+#### VoteInstruction
 A versioned choice (For, Against or Abstain) on one resolution, cast by the shareholder or by a proxy holder. Represents an actual accepted voting choice, distinct from an assigned institutional directive; where relevant it identifies the applicable voting allocation, assigned instruction version, historical ProxyVersion and the actual initiating/executing actor. Identifies exactly one accepting session for newly accepted votes.
 
 Attributes: `choice`, `version`, `submittedAt`, `status`, `executionAttribution`
 
-#### VoteCountingRecord — new
+#### VoteCountingRecord 
 A record of the treatment of an exact VoteInstruction version during tallying, associated with the relevant ResolutionOutcome (counted, or excluded with no counted weight). Evidence originates from actual tally processing; tally versions are never combined.
 
 Attributes: `countingRecordId`, `countingStatus`, `countedWeight`, `exclusionReason`, `tallyReference`, `countedAt`
 
-#### ResolutionOutcome — revised
+#### ResolutionOutcome 
 The weighted tally and final result of a resolution, including whether it was blocked by a veto. An identifiable immutable tally version with exact input basis and calculation time; formal establishment state/evidence is recorded separately from the immutable calculation facts.
 
 Attributes: `votesFor`, `votesAgainst`, `abstentions`, `result`, `tallyVersion†`, `inputBasis†`, `calculatedAt†`, `establishmentState†`, `establishmentEvidence†`
 
-#### ResultPublication — new
+#### ResultPublication 
 A release of exactly one formally established outcome version to an audience scope with authorization evidence. At most one effective release per resolution/audience under the normal procedure; correction/retraction unresolved.
 
 Attributes: `publicationId`, `publishedAt`, `audienceScope`, `authorizationEvidenceReference`, `permittedDocumentationReferences`
 
-#### ResultVerificationRecord — new
+#### ResultVerificationRecord 
 An immutable independent assessment of an exact outcome version by a reviewer under a mandate (method, scope, exact evidence, findings, conclusion, limitations, predecessor). Confers no authority by itself and is distinct from formal establishment evidence.
 
 Attributes: `verificationRecordId`, `responsibleAuthority`, `evidenceReferences`, `recordedAt`, `findingDisposition†`, `formalEstablishmentEvidence†`, `method†`, `scope†`, `conclusion†`, `limitations†`, `predecessorReference†`
 
-#### VerificationFinding — new
+#### VerificationFinding 
 A specific discrepancy and its disposition arising from exactly one originating ResultVerificationRecord. Transition history is preserved through audit; accepted assessments are never overwritten. May relate many-to-many to operational and compliance issues.
 
 Attributes: `findingId`, `classification`, `description`, `evidenceReferences`, `observedAt`, `recordedAt`, `potentialImpact`, `status`, `responsibleRecipient`, `requestedAction`, `disposition`, `verificationReferences`, `closedAt`
 
-#### VoteScrutineer — revised
+#### VoteScrutineer 
 Designated individuals who verify the validity of votes and proxies, counts them and certifies the result of a resolution. Holds an assigned mandate with scope and validity – no blanket access. (Original diagram label: VotingScrutineers – owner-approved reconciliation; both labels retained.)
 
 Attributes: `≡ original diagram label: VotingScrutineers`
 
 ### Audit
 
-#### AuditEntry — revised
+#### AuditEntry 
 An immutable, tamper-evident record of a governance event identifying affected artifacts, responsible actors, applicable authority, event time, effective ordering and operation outcome. Includes meeting-preparation events and exact review, assessment, finding, notification and reconciliation transitions. Original timestamp/action/hash/previousHash retained.
 
 Attributes: `timestamp`, `action`, `hash`, `previousHash`, `eventId`, `eventType`, `occurredAt`, `effectiveAt`, `effectiveOrdering`, `initiatingActor`, `executingActorOrOperation`, `affectedShareholder`, `affectedArtifactVersion`, `authorityEvidence`, `outcome`
 
-#### AuditTrail — unchanged
+#### AuditTrail 
 (Not in workbook – drafted from diagram.) The ordered, hash-chained collection of AuditEntries.
 
 Attributes: `timestamp`, `action`, `hash`, `previousHash`
