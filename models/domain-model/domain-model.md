@@ -1,8 +1,5 @@
 # GOSPL Domain Model
 
-> Updated from `MASTER-ARCHITECTURAL-CHANGES.xlsx` (sheets **07 – Domain Model** and **08 – Domain Relationships**). **CR-DM-001 (AGMAdministrators) is on hold and has not been applied.**
-> The original `domain-model.md` was not supplied; this glossary was rebuilt from the workbook baseline descriptions. Definitions marked *(Not in workbook – drafted from diagram)* must be replaced with your original wording.
-
 ![GOSPL domain model](gospl-domain-model.png)
 
 Editable source: [`gospl-domain-model.drawio`](gospl-domain-model.drawio).
