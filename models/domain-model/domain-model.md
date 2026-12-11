@@ -302,96 +302,96 @@ Multiplicity convention: *From end* = number of From-instances per one To-instan
 | 34 | VoteScrutineer | ResolutionOutcome | association | supervise | — | — | → | baseline |  |
 | 35 | AuditTrail | AuditEntry | composition | contains | 1 | 0..* | → | baseline |  |
 | 36 | BoardOfDirectors | Company | association | — | — | — | → | baseline |  |
-| 37 | BoardOfDirectors | Resolution | association **(modified)** | proposes | 0..1 | 0..* | → | CR-DM-020 | Board origin optional (was 1); agenda association preserved |
-| 38 | Resolution | ResolutionOutcome | association **(modified)** | yields | 1 | 0..* | → | CR-DM-047 | was 0..1; now immutable outcome/tally versions |
-| 39 | AnnualGeneralMeeting | OperationalException | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-003 |  |
-| 40 | AnnualGeneralMeeting | Proposal | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-004 |  |
-| 41 | AnnualGeneralMeeting | RecordDateSnapshot | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-005 |  |
-| 42 | AssignedVotingInstruction | OrganizationalAuthorization | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-007 |  |
-| 43 | AssignedVotingInstruction | Proxy | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-008 |  |
-| 44 | AssignedVotingInstruction | Representative | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-009 |  |
-| 45 | AssignedVotingInstruction | Resolution | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-010 |  |
-| 46 | AssignedVotingInstruction | Shareholder | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-011 |  |
-| 47 | AssignedVotingInstruction | VotingAllocation | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-012 |  |
-| 48 | AuditEntry | AssignedVotingInstruction | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-014 |  |
-| 49 | AuditEntry | OrganizationalAuthorization | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-015 |  |
-| 50 | AuditEntry | ProxyVersion | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-016 |  |
-| 51 | BoardOfDirectors | OrganizationalAuthorization | association **(new)** | — | 0..1 | unresolved | unspecified | CR-DM-018 | {xor principal} |
-| 52 | BoardOfDirectors | Proposal | association **(new)** | — | 0..1 | 0..* | unspecified | CR-DM-019 |  |
-| 53 | Deadline | VotingConfiguration | association **(new)** | — | 0..* | 0..* | unspecified | CR-DM-022 |  |
-| 54 | Deadline | VotingSession | association **(new)** | — | 0..* | 0..* | unspecified | CR-DM-023 |  |
-| 55 | InstitutionalShareholder | OrganizationalAuthorization | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-025 | {xor principal} |
-| 56 | OperationalException | AuditEntry | association **(new)** | — | 0..1 | 0..* | unspecified | CR-DM-027 | {case-specific entry: exactly 1} |
-| 57 | Party | OrganizationalAuthorization | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-029 |  |
-| 58 | Party | Proposal | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-030 |  |
-| 59 | Proposal | ProposalVersion | association **(new)** | — | 1 | 1..* | unspecified | CR-DM-032 | {≤1 current accepted version} |
-| 60 | Proposal | Resolution | association **(new)** | — | 0..1 | 0..1 | unspecified | CR-DM-033 |  |
-| 61 | Proposal | SupportingDocument | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-034 |  |
-| 62 | ProposalVersion | Resolution | association **(new)** | — | 0..1 | 0..1 | unspecified | CR-DM-036 |  |
-| 63 | ProposalVersion | SupportingDocument | association **(new)** | — | 1..* | 0..* | unspecified | CR-DM-037 | {same proposal} |
-| 64 | ProposalVersion | VotingPublication | association **(new)** | — | 0..1 | 0..* | unspecified | CR-DM-038 |  |
-| 65 | Proxy | ProxyVersion | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-040 |  |
-| 66 | ProxyVersion | VotingAllocation | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-042 |  |
-| 67 | RecordDateSnapshot | Holding | association **(new)** | — | unresolved | 0..* | unspecified | CR-DM-044 |  |
-| 68 | RecordDateSnapshot | VotingEntitlement | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-045 |  |
-| 69 | Resolution | VotingConfiguration | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-048 |  |
-| 70 | Resolution | VotingPublication | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-049 | {≤1 effective} |
-| 71 | Resolution | VotingSession | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-050 |  |
-| 72 | ResolutionOutcome | ResultPublication | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-052 |  |
-| 73 | ResolutionOutcome | ResultVerificationRecord | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-053 |  |
-| 74 | ResolutionOutcome | VoteCountingRecord | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-054 |  |
-| 75 | ShareRegistry | RecordDateSnapshot | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-058 |  |
-| 76 | SupportingDocument | VotingPublication | association **(new)** | — | 0..* | 0..* | unspecified | CR-DM-060 |  |
-| 77 | VoteInstruction | AssignedVotingInstruction | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-063 |  |
-| 78 | VoteInstruction | OrganizationalAuthorization | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-064 |  |
-| 79 | VoteInstruction | Party | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-065 |  |
-| 80 | VoteInstruction | ProxyVersion | association **(new)** | — | 0..* | 0..1 | unspecified | CR-DM-066 |  |
-| 81 | VoteInstruction | VoteCountingRecord | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-067 |  |
-| 82 | VoteInstruction | VotingAllocation | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-068 |  |
-| 83 | VotingAllocation | Holding | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-070 |  |
-| 84 | VotingAllocation | Proxy | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-071 |  |
-| 85 | VotingAllocation | Resolution | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-072 |  |
-| 86 | VotingAllocation | ShareClass | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-073 |  |
-| 87 | VotingAllocation | VotingEntitlement | association **(new)** | — | unresolved | unresolved | unspecified | CR-DM-074 |  |
-| 88 | VotingConfiguration | VotingPublication | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-076 |  |
-| 89 | VotingConfiguration | VotingSession | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-077 |  |
-| 90 | VotingPublication | VotingSession | association **(new)** | — | 0..1 | 0..* | unspecified | CR-DM-080 | {1 applicable before opening} |
-| 91 | VotingSession | VoteInstruction | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-082 |  |
-| 92 | ProposalVersion | ProposalComplianceReview | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-095 |  |
-| 93 | ProposalComplianceReview | ProposalReviewFeedback | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-096 |  |
-| 94 | LegalCounsel | ProposalComplianceReview | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-097 |  |
-| 95 | ProposalReviewFeedback | ProposalVersion | association **(new)** | — | 0..* | 0..1 | unspecified | CR-DM-098 | {resulting ≠ reviewed version} |
-| 96 | ProposalComplianceReview | VotingPublication | association **(new)** | — | 0..* | 0..* | unspecified | CR-DM-099 |  |
-| 97 | AnnualGeneralMeeting | VotingConditionSet | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-100 |  |
-| 98 | Resolution | VotingConditionSet | association **(new)** | — | 0..1 | 0..* | unspecified | CR-DM-101 |  |
-| 99 | VotingConditionSet | VotingConfiguration | association **(new)** | — | 0..* | 0..* | unspecified | CR-DM-102 | {operational config needs ≥1} |
-| 100 | VotingConfiguration | VotingConfigurationReview | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-103 |  |
-| 101 | VotingConditionSet | VotingConfigurationReview | association **(new)** | — | 1..* | 0..* | unspecified | CR-DM-104 |  |
-| 102 | LegalCounsel | VotingConfigurationReview | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-105 |  |
-| 103 | VotingConfigurationReview | VotingPublication | association **(new)** | — | 0..* | 0..* | unspecified | CR-DM-106 |  |
-| 104 | AnnualGeneralMeeting | ProceduralComplianceAssessment | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-107 |  |
-| 105 | LegalCounsel | ProceduralComplianceAssessment | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-108 |  |
-| 106 | AnnualGeneralMeeting | ComplianceIssue | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-109 |  |
-| 107 | ProceduralComplianceAssessment | ComplianceIssue | association **(new)** | — | 0..* | 0..* | unspecified | CR-DM-110 |  |
-| 108 | OperationalException | ComplianceIssue | association **(new)** | — | 0..* | 0..* | unspecified | CR-DM-111 |  |
-| 109 | ComplianceIssue | AuditEntry | association **(new)** | — | 0..1 | 0..* | unspecified | CR-DM-112 |  |
-| 110 | ResultVerificationRecord | VerificationFinding | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-113 |  |
-| 111 | VerificationFinding | OperationalException | association **(new)** | — | 0..* | 0..* | unspecified | CR-DM-114 |  |
-| 112 | VerificationFinding | ComplianceIssue | association **(new)** | — | 0..* | 0..* | unspecified | CR-DM-115 |  |
-| 113 | VerificationFinding | AuditEntry | association **(new)** | — | 0..1 | 0..* | unspecified | CR-DM-116 |  |
-| 114 | VoteScrutineer | ResultVerificationRecord | association **(new)** | — | 0..1 | 0..* | unspecified | CR-DM-117 | {independent assessment: exactly 1} |
-| 115 | AnnualGeneralMeeting | ShareholderInformationExchange | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-118 |  |
-| 116 | ShareholderInformationExchange | RecordDateSnapshot | association **(new)** | — | 1..* | 0..* | unspecified | CR-DM-119 |  |
-| 117 | AnnualGeneralMeeting | ShareholderInformationReconciliation | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-120 |  |
-| 118 | ShareholderInformationExchange | ShareholderInformationReconciliation | association **(new)** | — | 1..* | 0..* | unspecified | CR-DM-121 |  |
-| 119 | ShareholderInformationReconciliation | OperationalException | association **(new)** | — | 0..* | 0..* | unspecified | CR-DM-122 |  |
-| 120 | ShareholderInformationReconciliation | AuditEntry | association **(new)** | — | 0..1 | 0..* | unspecified | CR-DM-123 |  |
-| 121 | Representative | AuthorizationNotification | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-124 |  |
-| 122 | Shareholder | AuthorizationNotification | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-125 |  |
-| 123 | AnnualGeneralMeeting | AuthorizationNotification | association **(new)** | — | 1 | 0..* | unspecified | CR-DM-126 |  |
-| 124 | ProxyVersion | AuthorizationNotification | association **(new)** | — | 0..1 | 0..* | unspecified | CR-DM-127 |  |
-| 125 | AssignedVotingInstruction | AuthorizationNotification | association **(new)** | — | 0..1 | 0..* | unspecified | CR-DM-128 |  |
-| 126 | AuthorizationNotification | AuditEntry | association **(new)** | — | 0..1 | 0..* | unspecified | CR-DM-129 |  |
+| 37 | BoardOfDirectors | Resolution | association  | proposes | 0..1 | 0..* | → | CR-DM-020 | Board origin optional (was 1); agenda association preserved |
+| 38 | Resolution | ResolutionOutcome | association  | yields | 1 | 0..* | → | CR-DM-047 | was 0..1; now immutable outcome/tally versions |
+| 39 | AnnualGeneralMeeting | OperationalException | association  | — | 1 | 0..* | unspecified | CR-DM-003 |  |
+| 40 | AnnualGeneralMeeting | Proposal | association  | — | 1 | 0..* | unspecified | CR-DM-004 |  |
+| 41 | AnnualGeneralMeeting | RecordDateSnapshot | association | — | 1 | 0..* | unspecified | CR-DM-005 |  |
+| 42 | AssignedVotingInstruction | OrganizationalAuthorization | association  | — | unresolved | unresolved | unspecified | CR-DM-007 |  |
+| 43 | AssignedVotingInstruction | Proxy | association  | — | unresolved | unresolved | unspecified | CR-DM-008 |  |
+| 44 | AssignedVotingInstruction | Representative | association | — | unresolved | unresolved | unspecified | CR-DM-009 |  |
+| 45 | AssignedVotingInstruction | Resolution | association  | — | unresolved | unresolved | unspecified | CR-DM-010 |  |
+| 46 | AssignedVotingInstruction | Shareholder | association  | — | unresolved | unresolved | unspecified | CR-DM-011 |  |
+| 47 | AssignedVotingInstruction | VotingAllocation | association  | — | unresolved | unresolved | unspecified | CR-DM-012 |  |
+| 48 | AuditEntry | AssignedVotingInstruction | association  | — | unresolved | unresolved | unspecified | CR-DM-014 |  |
+| 49 | AuditEntry | OrganizationalAuthorization | association | — | unresolved | unresolved | unspecified | CR-DM-015 |  |
+| 50 | AuditEntry | ProxyVersion | association  | — | unresolved | unresolved | unspecified | CR-DM-016 |  |
+| 51 | BoardOfDirectors | OrganizationalAuthorization | association  | — | 0..1 | unresolved | unspecified | CR-DM-018 | {xor principal} |
+| 52 | BoardOfDirectors | Proposal | association | — | 0..1 | 0..* | unspecified | CR-DM-019 |  |
+| 53 | Deadline | VotingConfiguration | association  | — | 0..* | 0..* | unspecified | CR-DM-022 |  |
+| 54 | Deadline | VotingSession | association | — | 0..* | 0..* | unspecified | CR-DM-023 |  |
+| 55 | InstitutionalShareholder | OrganizationalAuthorization | association| — | 1 | 0..* | unspecified | CR-DM-025 | {xor principal} |
+| 56 | OperationalException | AuditEntry | association| — | 0..1 | 0..* | unspecified | CR-DM-027 | {case-specific entry: exactly 1} |
+| 57 | Party | OrganizationalAuthorization | association| — | 1 | 0..* | unspecified | CR-DM-029 |  |
+| 58 | Party | Proposal | association| — | 1 | 0..* | unspecified | CR-DM-030 |  |
+| 59 | Proposal | ProposalVersion | association| — | 1 | 1..* | unspecified | CR-DM-032 | {≤1 current accepted version} |
+| 60 | Proposal | Resolution | association | — | 0..1 | 0..1 | unspecified | CR-DM-033 |  |
+| 61 | Proposal | SupportingDocument | association| — | 1 | 0..* | unspecified | CR-DM-034 |  |
+| 62 | ProposalVersion | Resolution | association  | — | 0..1 | 0..1 | unspecified | CR-DM-036 |  |
+| 63 | ProposalVersion | SupportingDocument | association | — | 1..* | 0..* | unspecified | CR-DM-037 | {same proposal} |
+| 64 | ProposalVersion | VotingPublication | association| — | 0..1 | 0..* | unspecified | CR-DM-038 |  |
+| 65 | Proxy | ProxyVersion | association| — | 1 | 0..* | unspecified | CR-DM-040 |  |
+| 66 | ProxyVersion | VotingAllocation | association | — | unresolved | unresolved | unspecified | CR-DM-042 |  |
+| 67 | RecordDateSnapshot | Holding | association| — | unresolved | 0..* | unspecified | CR-DM-044 |  |
+| 68 | RecordDateSnapshot | VotingEntitlement | association| — | 1 | 0..* | unspecified | CR-DM-045 |  |
+| 69 | Resolution | VotingConfiguration | association| — | 1 | 0..* | unspecified | CR-DM-048 |  |
+| 70 | Resolution | VotingPublication | association| — | 1 | 0..* | unspecified | CR-DM-049 | {≤1 effective} |
+| 71 | Resolution | VotingSession | association| — | 1 | 0..* | unspecified | CR-DM-050 |  |
+| 72 | ResolutionOutcome | ResultPublication | association| — | 1 | 0..* | unspecified | CR-DM-052 |  |
+| 73 | ResolutionOutcome | ResultVerificationRecord | association| — | 1 | 0..* | unspecified | CR-DM-053 |  |
+| 74 | ResolutionOutcome | VoteCountingRecord | association| — | 1 | 0..* | unspecified | CR-DM-054 |  |
+| 75 | ShareRegistry | RecordDateSnapshot | association| — | 1 | 0..* | unspecified | CR-DM-058 |  |
+| 76 | SupportingDocument | VotingPublication | association| — | 0..* | 0..* | unspecified | CR-DM-060 |  |
+| 77 | VoteInstruction | AssignedVotingInstruction | association| — | unresolved | unresolved | unspecified | CR-DM-063 |  |
+| 78 | VoteInstruction | OrganizationalAuthorization | association| — | unresolved | unresolved | unspecified | CR-DM-064 |  |
+| 79 | VoteInstruction | Party | association| — | unresolved | unresolved | unspecified | CR-DM-065 |  |
+| 80 | VoteInstruction | ProxyVersion | association| — | 0..* | 0..1 | unspecified | CR-DM-066 |  |
+| 81 | VoteInstruction | VoteCountingRecord | association| — | 1 | 0..* | unspecified | CR-DM-067 |  |
+| 82 | VoteInstruction | VotingAllocation | association| — | unresolved | unresolved | unspecified | CR-DM-068 |  |
+| 83 | VotingAllocation | Holding | association| — | unresolved | unresolved | unspecified | CR-DM-070 |  |
+| 84 | VotingAllocation | Proxy | association| — | unresolved | unresolved | unspecified | CR-DM-071 |  |
+| 85 | VotingAllocation | Resolution | association| — | unresolved | unresolved | unspecified | CR-DM-072 |  |
+| 86 | VotingAllocation | ShareClass | association| — | unresolved | unresolved | unspecified | CR-DM-073 |  |
+| 87 | VotingAllocation | VotingEntitlement | association| — | unresolved | unresolved | unspecified | CR-DM-074 |  |
+| 88 | VotingConfiguration | VotingPublication | association| — | 1 | 0..* | unspecified | CR-DM-076 |  |
+| 89 | VotingConfiguration | VotingSession | association| — | 1 | 0..* | unspecified | CR-DM-077 |  |
+| 90 | VotingPublication | VotingSession | association| — | 0..1 | 0..* | unspecified | CR-DM-080 | {1 applicable before opening} |
+| 91 | VotingSession | VoteInstruction | association| — | 1 | 0..* | unspecified | CR-DM-082 |  |
+| 92 | ProposalVersion | ProposalComplianceReview | association| — | 1 | 0..* | unspecified | CR-DM-095 |  |
+| 93 | ProposalComplianceReview | ProposalReviewFeedback | association | — | 1 | 0..* | unspecified | CR-DM-096 |  |
+| 94 | LegalCounsel | ProposalComplianceReview | association| — | 1 | 0..* | unspecified | CR-DM-097 |  |
+| 95 | ProposalReviewFeedback | ProposalVersion | association| — | 0..* | 0..1 | unspecified | CR-DM-098 | {resulting ≠ reviewed version} |
+| 96 | ProposalComplianceReview | VotingPublication | association| — | 0..* | 0..* | unspecified | CR-DM-099 |  |
+| 97 | AnnualGeneralMeeting | VotingConditionSet | association| — | 1 | 0..* | unspecified | CR-DM-100 |  |
+| 98 | Resolution | VotingConditionSet | association | — | 0..1 | 0..* | unspecified | CR-DM-101 |  |
+| 99 | VotingConditionSet | VotingConfiguration | association| — | 0..* | 0..* | unspecified | CR-DM-102 | {operational config needs ≥1} |
+| 100 | VotingConfiguration | VotingConfigurationReview | association| — | 1 | 0..* | unspecified | CR-DM-103 |  |
+| 101 | VotingConditionSet | VotingConfigurationReview | association | — | 1..* | 0..* | unspecified | CR-DM-104 |  |
+| 102 | LegalCounsel | VotingConfigurationReview | association| — | 1 | 0..* | unspecified | CR-DM-105 |  |
+| 103 | VotingConfigurationReview | VotingPublication | association| — | 0..* | 0..* | unspecified | CR-DM-106 |  |
+| 104 | AnnualGeneralMeeting | ProceduralComplianceAssessment | association| — | 1 | 0..* | unspecified | CR-DM-107 |  |
+| 105 | LegalCounsel | ProceduralComplianceAssessment | association| — | 1 | 0..* | unspecified | CR-DM-108 |  |
+| 106 | AnnualGeneralMeeting | ComplianceIssue | association| — | 1 | 0..* | unspecified | CR-DM-109 |  |
+| 107 | ProceduralComplianceAssessment | ComplianceIssue | association| — | 0..* | 0..* | unspecified | CR-DM-110 |  |
+| 108 | OperationalException | ComplianceIssue | association| — | 0..* | 0..* | unspecified | CR-DM-111 |  |
+| 109 | ComplianceIssue | AuditEntry | association| — | 0..1 | 0..* | unspecified | CR-DM-112 |  |
+| 110 | ResultVerificationRecord | VerificationFinding | association| — | 1 | 0..* | unspecified | CR-DM-113 |  |
+| 111 | VerificationFinding | OperationalException | association| — | 0..* | 0..* | unspecified | CR-DM-114 |  |
+| 112 | VerificationFinding | ComplianceIssue | association| — | 0..* | 0..* | unspecified | CR-DM-115 |  |
+| 113 | VerificationFinding | AuditEntry | association| — | 0..1 | 0..* | unspecified | CR-DM-116 |  |
+| 114 | VoteScrutineer | ResultVerificationRecord | association | — | 0..1 | 0..* | unspecified | CR-DM-117 | {independent assessment: exactly 1} |
+| 115 | AnnualGeneralMeeting | ShareholderInformationExchange | association | — | 1 | 0..* | unspecified | CR-DM-118 |  |
+| 116 | ShareholderInformationExchange | RecordDateSnapshot | association| — | 1..* | 0..* | unspecified | CR-DM-119 |  |
+| 117 | AnnualGeneralMeeting | ShareholderInformationReconciliation | association | — | 1 | 0..* | unspecified | CR-DM-120 |  |
+| 118 | ShareholderInformationExchange | ShareholderInformationReconciliation | association| — | 1..* | 0..* | unspecified | CR-DM-121 |  |
+| 119 | ShareholderInformationReconciliation | OperationalException | association| — | 0..* | 0..* | unspecified | CR-DM-122 |  |
+| 120 | ShareholderInformationReconciliation | AuditEntry | association| — | 0..1 | 0..* | unspecified | CR-DM-123 |  |
+| 121 | Representative | AuthorizationNotification | association| — | 1 | 0..* | unspecified | CR-DM-124 |  |
+| 122 | Shareholder | AuthorizationNotification | association| — | 1 | 0..* | unspecified | CR-DM-125 |  |
+| 123 | AnnualGeneralMeeting | AuthorizationNotification | association| — | 1 | 0..* | unspecified | CR-DM-126 |  |
+| 124 | ProxyVersion | AuthorizationNotification | association | — | 0..1 | 0..* | unspecified | CR-DM-127 |  |
+| 125 | AssignedVotingInstruction | AuthorizationNotification | association | — | 0..1 | 0..* | unspecified | CR-DM-128 |  |
+| 126 | AuthorizationNotification | AuditEntry | association | — | 0..1 | 0..* | unspecified | CR-DM-129 |  |
 
 ## Rules that the notation cannot show
 
